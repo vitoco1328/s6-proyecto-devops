@@ -60,10 +60,6 @@ s6-proyecto-devops/
 └── README.md
 ```
 
-> **Compatibilidad con la pauta:** la figura de referencia muestra `docker-compose.yml`, mientras que las condiciones escritas solicitan `compose.yaml`. Se entregan ambos nombres con contenido idéntico. Los comandos de este README usan `compose.yaml`, que satisface expresamente la condición escrita. Si se edita uno de los archivos, se debe copiar el cambio al otro para mantenerlos sincronizados.
-
-Como material complementario de entrega, la raíz del proyecto incluye `INFORME_TECNICO_APA7.docx` (informe editable en Word), `INFORME_TECNICO_APA7.md` (versión Markdown con los listados de código) y `arquitectura.png` (figura de arquitectura). Estos archivos amplían la documentación; no sustituyen la estructura mínima solicitada.
-
 ## 4. Requisitos previos
 
 - Windows 10/11 (o un sistema compatible), Docker Desktop instalado y con el motor iniciado.
