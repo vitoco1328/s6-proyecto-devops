@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "titulo": "Manual de procedimientos administrativos",
+    "categoria": "Procedimientos",
+    "fecha_actualizacion": "2026-10-15",
+    "nombre_archivo": "manual-procedimientos.pdf",
+    "descripcion": "Guía ficticia con los pasos generales de los procesos administrativos."
+  },
+  {
+    "id": 2,
+    "titulo": "Acta de reunión de coordinación",
+    "categoria": "Actas",
+    "fecha_actualizacion": "2026-10-21",
+    "nombre_archivo": "acta-coordinacion.pdf",
+    "descripcion": "Registro simulado de acuerdos y responsables de una reunión."
+  },
+  {
+    "id": 3,
+    "titulo": "Formulario de solicitud interna",
+    "categoria": "Formularios",
+    "fecha_actualizacion": "2026-10-28",
+    "nombre_archivo": "formulario-solicitud.pdf",
+    "descripcion": "Formulario de ejemplo para solicitudes de las unidades administrativas."
+  },
+  {
+    "id": 4,
+    "titulo": "Informe de gestión documental",
+    "categoria": "Informes",
+    "fecha_actualizacion": "2026-11-03",
+    "nombre_archivo": "informe-gestion.pdf",
+    "descripcion": "Resumen ficticio sobre clasificación, consulta y respaldo de documentos."
+  },
+  {
+    "id": 5,
+    "titulo": "Reglamento de archivo y conservación",
+    "categoria": "Reglamentos",
+    "fecha_actualizacion": "2026-11-10",
+    "nombre_archivo": "reglamento-archivo.pdf",
+    "descripcion": "Reglas de ejemplo para organizar y conservar documentos de consulta."
+  },
+  {
+    "id": 6,
+    "titulo": "Instructivo de respaldo documental",
+    "categoria": "Procedimientos",
+    "fecha_actualizacion": "2026-11-18",
+    "nombre_archivo": "instructivo-respaldo.pdf",
+    "descripcion": "Instrucciones ficticias para respaldar información y evitar pérdidas."
+  }
+]

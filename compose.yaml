@@ -1,0 +1,71 @@
+# Configuración declarativa de los servicios del proyecto DevOps.
+# El frontend es el único servicio publicado en el host; la API queda interna.
+
+services:
+  # Backend: catálogo simulado y endpoints HTTP desarrollados con Flask.
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    image: s6-proyecto-devops-api:1.0.0
+    environment:
+      # Valores no sensibles; se pueden ajustar desde el archivo .env local.
+      API_ENV: ${API_ENV:-development}
+      API_VERSION: ${API_VERSION:-1.0.0}
+      DOCUMENTOS_FILE: /app/data/documentos.json
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+    # Expone el puerto solo a otros contenedores conectados a la red.
+    expose:
+      - "5000"
+    # El catálogo del host se monta como solo lectura en el contenedor.
+    volumes:
+      - type: bind
+        source: ./api/src/data
+        target: /app/data
+        read_only: true
+    networks:
+      - devops-network
+    # Comprueba que Flask responda antes de marcar el servicio como saludable.
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 10s
+    restart: unless-stopped
+    stop_grace_period: 15s
+
+  # Frontend: archivos estáticos Nginx y proxy inverso hacia el backend.
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: s6-proyecto-devops-frontend:1.0.0
+    depends_on:
+      api:
+        condition: service_healthy
+    # Publica Nginx como localhost:8080 -> contenedor:80.
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    networks:
+      - devops-network
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "wget -q -O /dev/null http://127.0.0.1/ || exit 1"
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+    stop_grace_period: 10s
+
+# Red bridge propia: los servicios se descubren por su nombre (api, frontend).
+networks:
+  devops-network:
+    driver: bridge

@@ -1,0 +1,21 @@
+# Configuración local; se excluye el archivo .env real.
+.env
+.env.*
+!.env.example
+
+# Python y entornos virtuales.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editores y archivos del sistema.
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs y archivos temporales.
+*.log
+.tmp/

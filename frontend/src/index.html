@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Catálogo local simulado de documentos administrativos.">
+  <title>Catálogo documental | Unidad administrativa</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-mark" aria-hidden="true">CD</div>
+      <div>
+        <p class="eyebrow">UNIDAD ADMINISTRATIVA</p>
+        <h1>Catálogo documental</h1>
+      </div>
+      <div class="service-status" aria-live="polite">
+        <span id="status-dot" class="status-dot pending"></span>
+        <span id="status-text">Comprobando servicio…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="intro-card">
+      <p class="eyebrow">CONSULTA CENTRALIZADA</p>
+      <h2>Documentos de referencia</h2>
+      <p>Consulta el catálogo simulado de documentos administrativos. Puedes buscar por palabras o filtrar por categoría.</p>
+      <div class="intro-meta">
+        <span>Servicio API: <strong id="api-version">Verificando…</strong></span>
+        <span>Entorno: <strong>Local / Docker Compose</strong></span>
+      </div>
+    </section>
+
+    <section class="filters-card" aria-labelledby="filters-title">
+      <h2 id="filters-title">Buscar documentos</h2>
+      <form id="search-form" class="filters-form">
+        <label class="field search-field">
+          <span>Palabra clave</span>
+          <input id="search-input" name="q" type="search" placeholder="Ej.: respaldo, acta, manual">
+        </label>
+        <label class="field">
+          <span>Categoría</span>
+          <select id="category-select" name="categoria">
+            <option value="">Todas las categorías</option>
+            <option value="Actas">Actas</option>
+            <option value="Formularios">Formularios</option>
+            <option value="Informes">Informes</option>
+            <option value="Procedimientos">Procedimientos</option>
+            <option value="Reglamentos">Reglamentos</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button class="button primary" type="submit">Buscar</button>
+          <button class="button secondary" id="clear-button" type="button">Limpiar</button>
+        </div>
+      </form>
+      <p id="results-summary" class="results-summary" aria-live="polite">Cargando catálogo…</p>
+    </section>
+
+    <section class="documents-section" aria-labelledby="documents-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">REPOSITORIO DE CONSULTA</p>
+          <h2 id="documents-title">Documentos disponibles</h2>
+        </div>
+        <span id="document-count" class="count-pill">0 documentos</span>
+      </div>
+      <div id="documents-list" class="documents-grid" aria-live="polite">
+        <p class="empty-state">Cargando documentos…</p>
+      </div>
+      <p id="error-message" class="error-message" role="alert" hidden></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Proyecto académico DevOps · IACC · 2026</span>
+      <span>Datos ficticios para demostración local</span>
+    </div>
+  </footer>
+</body>
+</html>
